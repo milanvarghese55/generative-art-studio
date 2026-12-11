@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#100e0c" />
+    <meta
+      name="description"
+      content="Atelier is a browser-based generative art studio. Flow fields, geometric compositions, circle packing, and Truchet mosaics. Same seed, same picture."
+    />
+    <title>Atelier — Generative Art Studio</title>
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <p class="eyebrow">Generative art studio</p>
+          <h1>Atelier</h1>
+        </div>
+        <p class="lede">Four algorithms, one seed. The same numbers always redraw the same print.</p>
+      </header>
+      <main class="layout">
+        <section class="stage-wrap" aria-label="Artwork">
+          <div class="print">
+            <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+            <div class="frame" id="frame">
+              <canvas id="stage" width="1000" height="1000">Generated artwork</canvas>
+            </div>
+            <div class="caption">
+              <div>
+                <p id="caption-title" class="caption-title">Current</p>
+                <p id="caption-meta" class="caption-meta">Riso · maynooth</p>
+              </div>
+              <p id="status" class="status" role="status"></p>
+            </div>
+          </div>
+        </section>
+        <aside class="panel" aria-label="Artwork controls">
+          <div id="algorithms" class="algorithms" role="group" aria-label="Algorithm"></div>
+
+          <div class="field">
+            <label for="seed">Seed</label>
+            <div class="seed-row">
+              <input id="seed" name="seed" type="text" maxlength="32" spellcheck="false" autocomplete="off" />
+              <button id="randomise" type="button">Randomise</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <span class="label" id="palette-label">Palette</span>
+              <span id="palette-name" class="palette-name">Riso</span>
+            </div>
+            <div id="palettes" class="palettes" role="group" aria-labelledby="palette-label"></div>
+          </div>
+
+          <div id="controls" class="controls"></div>
+
+          <div class="actions">
+            <div class="action-row">
+              <button id="share" type="button">Copy link</button>
+              <button id="present" type="button" aria-pressed="false">Present</button>
+            </div>
+            <div class="export-row">
+              <label class="export-size">
+                <span>PNG</span>
+                <select id="export-size" aria-label="Export size">
+                  <option value="2000">2000 px</option>
+                  <option value="3000" selected>3000 px</option>
+                  <option value="4096">4096 px</option>
+                </select>
+              </label>
+              <button id="export" type="button" class="primary">Export</button>
+            </div>
+          </div>
+          <p class="footnote">Weights stay proportional when you export. Press R for a new seed. Nothing leaves the browser.</p>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
